@@ -179,6 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
+br.mbr{display:none}
 /* Opening sequence */
 .hero{overflow:visible;min-height:0;background:#fff}
 .hero .wrap{display:block;min-height:0;padding:clamp(26px,5vh,58px) clamp(22px,5vw,90px) 24px;pointer-events:auto}
@@ -205,7 +206,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .hero .big{font-size:clamp(33px,9.6vw,55px)}
   .process-field{width:96%}
   #particles{height:min(52svh,495px)}
-  .process-labels{position:absolute;inset:0 0 0 53%;margin:0;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);align-items:center;text-align:left;font-size:clamp(13px,4vw,20px)}
+  .process-labels{position:absolute;inset:0;margin:0;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);align-items:end;text-align:center;font-size:clamp(13px,4vw,18px);padding-bottom:2px}
+  .hero .eyebrow{text-align:center}
+  br.mbr{display:inline}
+  .timeline{flex-direction:column;align-items:stretch;gap:0}
+  .timeline .ln{display:none}
+  .timeline .pt{position:relative;padding:0 0 18px 20px;border-left:2px solid var(--line);margin-left:5px}
+  .timeline .pt:last-of-type{padding-bottom:0;border-left-color:transparent}
+  .timeline .pt::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
 }
 
 .shorts-comparison{min-width:0}
@@ -470,7 +478,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div>
         <p>이번 과제에서는 대표님 피드백을 읽고 확인하고 싶은 것이 생겼습니다. 처음 보는 사람이 영상을 멈춰 볼지, 보고 나서 상담을 받아 보고 싶어질지였습니다. 슬랙과 노션까지 열어 주셔서 회사가 일하는 방식을 보면서 만들 수 있었습니다.</p>
         <p>목표와 체계가 분명한 곳에서 일하는 게 이렇게 설레는 일인 줄 이번에 처음 알았습니다. 그래서 과제를 받고 바로 채널부터 열었습니다.</p>
-        <p style="font-size:22px;font-weight:760;letter-spacing:-.04em;color:var(--ink);margin-top:26px">한 번 꽂히면 끝을 보는 성격이라, 인생2막에서는 직접 해 보고 숫자로 확인하는 일을 끝까지 밀고 가 보고 싶습니다.</p>
+        <p style="font-size:22px;font-weight:760;letter-spacing:-.04em;color:var(--ink);margin-top:26px">한 번 꽂히면 끝을 보는 성격이라,<br class="mbr"> 인생2막에서는 직접 해&nbsp;보고<br class="mbr"> 숫자로 확인하는&nbsp;일을<br class="mbr"> 끝까지 밀고&nbsp;가&nbsp;보고&nbsp;싶습니다.</p>
       </div>
     </div>
 
@@ -557,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     ctx.setTransform(ratio,0,0,ratio,0,0);
     if(!illustration.naturalWidth)return;
     const stacked=matchMedia("(max-width:600px)").matches;
-    const size=stacked?Math.min(width*.52,height/3*.98):Math.min(width/3,height*.98);
+    const size=stacked?Math.min(width*.5,height/3*.8):Math.min(width/3,height*.98);
     const cells=Math.max(75,Math.min(120,Math.round(size/2.2)));
     const mask=document.createElement('canvas');
     mask.width=cells*3; mask.height=cells;
@@ -572,8 +580,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       if(ink<.14)continue;
       const phase=Math.random()*Math.PI*2;
       const scene=Math.floor(x/cells);
-      dots.push({x:(stacked?width*.28:(scene+.5)*width/3)+(x%cells-cells/2)*gap,
-        y:(stacked?(scene+.5)*height/3:height/2)+(y-cells/2)*gap,dx:Math.cos(phase)*(20+Math.random()*size*.65),
+      dots.push({x:(stacked?width*.5:(scene+.5)*width/3)+(x%cells-cells/2)*gap,
+        y:(stacked?(scene+.42)*height/3:height/2)+(y-cells/2)*gap,dx:Math.cos(phase)*(20+Math.random()*size*.65),
         dy:Math.sin(phase)*(15+Math.random()*size*.5),phase,
         color:ink>.53?1:0,r:gap*.53*Math.sqrt(ink)});
     }
