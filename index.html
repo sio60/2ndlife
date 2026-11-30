@@ -74,7 +74,7 @@ h2 .dot{font-weight:850}
 p{font-size:16.5px;margin-bottom:14px;max-width:720px}
 .sec .body > div > p{max-width:100%}
 .sec :is(p,li,figcaption,small,.note,.miss,.spec .row > div){text-wrap:pretty;overflow-wrap:anywhere}
-.sec :is(h2,h3,h4,.final,figcaption strong){text-wrap:balance;overflow-wrap:anywhere}
+.sec :is(h2,h3,h4,figcaption strong){text-wrap:balance;overflow-wrap:anywhere}
 .award time,.award .citation-name{display:inline-block}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
@@ -166,9 +166,7 @@ p{font-size:16.5px;margin-bottom:14px;max-width:720px}
 .metro li small{font-size:12px;color:var(--text)}
 
 /* closing */
-.closing{text-align:left}
 .thumb{margin-top:10px;max-width:820px;border:1px solid var(--line)}
-.final{margin-top:80px;font-size:clamp(36px,5vw,68px);font-weight:850;letter-spacing:-.06em;line-height:1.12;color:var(--ink)}
 .sign{margin-top:18px;font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:12px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -186,6 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .hero .wrap{padding-top:36px;padding-bottom:calc(min(62vw,30vh) + 40px)}
 }
 @media (max-width:560px){
+  .spec .row{grid-template-columns:1fr;gap:4px}
   .nums{grid-template-columns:1fr}
   .nums div{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
   .steps,.strip-grid{grid-template-columns:1fr}
@@ -269,13 +268,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-index">01 / PROPOSAL</div>
-      <h2>콘텐츠 마케터 한 자리, 그 자리에 저를 제안드립니다<span class="dot">.</span></h2>
+      <h2>콘텐츠 마케터 한&nbsp;자리,<br><span style="white-space:nowrap">그&nbsp;자리에</span> 저를 제안드립니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">Why me</div>
       <div>
-        <p>대표님께서는 콘텐츠 마케터 채용공고를 올리셨습니다. 누군가 채울 그 자리에, 저 김유나를 제안드립니다.</p>
-        <p>말로 설명드리기보다 먼저 해 봤습니다. 이 페이지에 있는 영상, 숫자, 썸네일은 모두 이번 과제 기간에 직접 만들고 확인한 것입니다.</p>
+        <p>대표님께서는 콘텐츠 마케터 채용공고를 올리셨습니다. 누군가 채울 그&nbsp;자리에, 저 김유나를 제안드립니다.</p>
+        <p>말로 설명드리기보다 먼저 해 봤습니다. 이&nbsp;페이지에 있는 영상, 숫자, 썸네일은 모두 이번 과제 기간에 직접 만들고 확인한 것입니다.</p>
       </div>
     </div>
   </div>
@@ -286,17 +285,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-index">02 / HOW I WORK</div>
-      <h2>AI만 있으면 누구나 하지 않을까 싶으실 수 있습니다<span class="dot">.</span></h2>
+      <h2>AI만 있으면 누구나 하지&nbsp;않을까 싶으실&nbsp;수&nbsp;있습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">AI와 사람</div>
       <div>
-        <p>맞습니다. AI로 글도 쓰고 영상과 3D도 만들 수 있습니다. 저도 이번 과제에 AI를 활용했습니다.</p>
+        <p>맞습니다. AI로 글도 쓰고 영상과 3D도 만들&nbsp;수&nbsp;있습니다. 저도 이번 과제에 AI를&nbsp;활용했습니다.</p>
         <p>다만 AI는 시킨 만큼만 합니다. 어디까지 시킬지, 무엇을 버리고 다시 시킬지, 언제 끝낼지는 사람이 정합니다. 차이는 거기서 난다고 생각합니다.</p>
         <div class="spec">
           <div class="row"><b>AI가 한 일</b><div>대본 초안, 자막과 편집, 3D 장면, 썸네일 시안, 목소리</div></div>
           <div class="row"><b>제가 한 일</b><div>무엇을 어떤 순서로 시킬지 정하기, 마음에 들지 않으면 버리고 다시 시키기, 사실과 맞는지 확인하기, 지표를 보고 다음 영상 고치기</div></div>
-          <div class="row"><b>바로잡은 것</b><div>초안에는 ‘AI 직원 4명’이라고 적혀 있었습니다. MCC 사이트에서 AI 서비스 3개와 전문가 1명이 함께한다는 점을 확인하고 대본과 썸네일을 고쳤습니다.</div></div>
+          <div class="row"><b>바로잡은 것</b><div>초안에는 ‘AI&nbsp;직원 4명’이라고 적혀 있었습니다. MCC 사이트에서 AI&nbsp;서비스 3개와 전문가 1명이 함께한다는 점을 확인하고 대본과 썸네일을&nbsp;고쳤습니다.</div></div>
         </div>
       </div>
     </div>
@@ -319,18 +318,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="step">
             <div class="n">STEP 03</div>
             <h3>수정</h3>
-            <p>쇼츠 이야기는 세 번, 두 번째 쇼츠 대본은 8번째 버전까지, 롱폼 대본은 7번째 버전까지 고쳤습니다. 롱폼 썸네일은 시안 11개를 거쳐 정했습니다.</p>
+            <p>쇼츠 이야기는 세 번, 두&nbsp;번째 쇼츠 대본은 8번째 버전까지, 롱폼 대본은 7번째 버전까지 고쳤습니다. 롱폼 썸네일은 시안 11개를 거쳐 정했습니다.</p>
           </div>
           <div class="step">
             <div class="n">STEP 04</div>
             <h3>확인</h3>
-            <p>올린 뒤에는 숫자를 봤습니다. 첫 쇼츠에서 첫 화면을 넘기는 사람이 많은 걸 보고, 두 번째 쇼츠는 첫 화면부터 다시 만들었습니다.</p>
+            <p>올린 뒤에는 숫자를 봤습니다. 첫&nbsp;쇼츠에서 첫&nbsp;화면을 넘기는 사람이 많은 걸 보고, 두&nbsp;번째 쇼츠는 첫&nbsp;화면부터 다시 만들었습니다.</p>
           </div>
         </div>
         <div class="strip">
           <h4>롱폼 썸네일 시안 11개 중 6개</h4>
           <div class="strip-grid">
-            <figure class="is-first"><a href="assets/thumb_v1.jpg" title="원본 크기로 보기"><img src="assets/thumb_v1.jpg" alt="첫 시안: AI 직원 4명" loading="lazy"></a><figcaption>첫 시안. 'AI 직원 4명'은 사실과 달라 버림</figcaption></figure>
+            <figure class="is-first"><a href="assets/thumb_v1.jpg" title="원본 크기로 보기"><img src="assets/thumb_v1.jpg" alt="첫 시안: AI 직원 4명" loading="lazy"></a><figcaption>첫 시안. 'AI&nbsp;직원 4명'은 사실과 달라 버림</figcaption></figure>
             <figure><a href="assets/thumb_v2.jpg" title="원본 크기로 보기"><img src="assets/thumb_v2.jpg" alt="시안: 밤새 365번 점검" loading="lazy"></a><figcaption>새벽 기록을 앞세운 안</figcaption></figure>
             <figure><a href="assets/thumb_v3.jpg" title="원본 크기로 보기"><img src="assets/thumb_v3.jpg" alt="시안: 대표님들 아직도 마케터 고용하시나요" loading="lazy"></a><figcaption>질문형 문구 안</figcaption></figure>
             <figure><a href="assets/thumb_v4.jpg" title="원본 크기로 보기"><img src="assets/thumb_v4.jpg" alt="시안: AI 직원들을 채용했습니다" loading="lazy"></a><figcaption>문구 확정, 강조 조정</figcaption></figure>
@@ -345,7 +344,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="side">끝까지 파고들기</div>
       <div>
         <p>저는 개발을 배웠습니다. 그래서 AI가 어떻게 일하는지 알고, 무엇을 어떤 순서로 시켜야 원하는 결과가 나오는지 압니다.</p>
-        <p>개발을 배운 지 두 달 만에 데이터 해커톤에서 3등을 했습니다. 거기서 멈추지 않고 계속 만들었고, 석 달 뒤에는 해커톤 대상을 받았습니다. 한 번 시작한 일은 결과가 나올 때까지 파고드는 편입니다.</p>
+        <p>개발을 배운 지 두 달 만에 데이터 해커톤에서 3등을 했습니다. 거기서 멈추지 않고 계속 만들었고, 석 달 뒤에는 해커톤 대상을 받았습니다. 한&nbsp;번 시작한 일은 결과가 나올 때까지 파고드는 편입니다.</p>
         <div class="timeline">
           <div class="pt"><b>개발 공부 시작</b>2025</div><div class="ln"></div>
           <div class="pt"><b>2개월 차, 수상</b>2025.08 DIVE 3등</div><div class="ln"></div>
@@ -361,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             <div class="info"><span class="badge">대상</span><h4>KAIST IP-CEO PROGATE</h4><small>K-Grandma recipe, 외국인 대상 한식 식재료 인식과 레시피 제공 서비스<br><time datetime="2025-11">2025.11</time> PROGATE HACKATHON SEOUL <span class="citation-name">1st Prize</span></small></div>
           </div>
         </div>
-        <p style="margin-top:28px">MCC가 고객에게 "사람을 더 뽑는 대신 AI 팀을 써 보시라"고 제안하는 것처럼, 저도 그렇게 일하고 있습니다. 인생2막이 파는 방식으로 먼저 일해 본 마케터입니다.</p>
+        <p style="margin-top:28px">MCC가 고객에게 "사람을 더 뽑는 대신 AI 팀을 써 보시라"고 제안하는 것처럼, 저도 그렇게 일하고 있습니다. 인생2막이 파는 방식으로 먼저 일해 본&nbsp;마케터입니다.</p>
       </div>
     </div>
   </div>
@@ -372,50 +371,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-index">03 / NUMBERS</div>
-      <h2>물어보신 두 가지에 숫자로 답해 보았습니다<span class="dot">.</span></h2>
+      <h2>말씀하신 두&nbsp;가지를 직접 확인해 보았습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">조회수 1,000</div>
       <div>
-        <p>구독자 0명으로 조회수 1,000이 되겠냐고 물으셨습니다. 그래서 채널 '대표님, 잠깐만요'를 직접 열고 영상을 올렸습니다.</p>
+        <p>대표님께서는 구독자 0명으로 시작한 채널에서 이 영상이 조회수 1,000회를 넘길 수 있을지 의문이 든다고 하셨습니다.<br>저도 직접 확인해 보고 싶어 ‘대표님, 잠깐만요’ 채널을 열고 첫&nbsp;쇼츠를 올렸습니다.</p>
         <div class="nums">
-          <div><b data-count="1000">0<small>회</small></b><span>첫 쇼츠, 약 5시간 만에 넘긴 조회수</span></div>
-          <div><b data-count="94.7" data-dec="1">0<small>%</small></b><span>첫 쇼츠 조회 중 Shorts 피드에서 온 비율</span></div>
+          <div><b data-count="1000">0<small>회</small></b><span>첫&nbsp;쇼츠, 약 5시간 만에 넘긴 조회수</span></div>
+          <div><b data-count="94.7" data-dec="1">0<small>%</small></b><span>첫&nbsp;쇼츠 조회 중 Shorts 피드에서 온 비율</span></div>
           <div><b data-count="1">0<small>명</small></b><span>구독자 0명에서 생긴 채널 첫 구독자</span></div>
         </div>
         <div class="panel">
           <figure class="shot">
             <img src="assets/stat_ep1_studio_overview.png" alt="첫 쇼츠 게시 이후 조회수 그래프. 조회수 1.1천 회, 시청 시간 2.2시간, 이 영상으로 늘어난 구독자 0명." loading="lazy">
-            <figcaption><b>「직원 채용 대신 개발팀을 구독한다면?」</b> 게시 이후 조회수 약 1,100회, 시청 시간 2.2시간. YouTube Studio에서 2026년 11월 30일 확인했습니다.</figcaption>
+            <figcaption><b>「직원 채용 대신 개발팀을 구독한다면?」</b> 게시 이후 조회수 약&nbsp;1,100회, 시청 시간 2.2시간. YouTube Studio에서 2026년 11월 30일 확인했습니다.</figcaption>
           </figure>
-          <details style="margin-top:16px"><summary style="cursor:pointer">첫 쇼츠 유입 경로 보기</summary>
-            <figure class="shot" style="margin-top:10px"><img src="assets/stat_ep1_source.png" alt="첫 쇼츠 유입 경로 중 Shorts 피드 94.7%" loading="lazy" style="max-height:300px;width:auto;margin:auto"><figcaption>11월 30일 낮에 확인한 첫 쇼츠 유입 중 Shorts 피드 비율은 94.7%였습니다.</figcaption></figure>
+          <details open style="margin-top:16px"><summary style="cursor:pointer">첫&nbsp;쇼츠 유입 경로</summary>
+            <figure class="shot" style="margin-top:10px"><img src="assets/stat_ep1_source.png" alt="첫 쇼츠 유입 경로 중 Shorts 피드 94.7%" loading="lazy" style="max-height:300px;width:auto;margin:auto"><figcaption>11월 30일 낮에 확인한 첫&nbsp;쇼츠 유입 중 Shorts 피드 비율은 94.7%였습니다.</figcaption></figure>
           </details>
         </div>
       </div>
     </div>
 
     <div id="shorts-comparison" class="body reveal" style="margin-top:64px">
-      <div class="side">첫 화면 고치기</div>
+      <div class="side">첫&nbsp;화면 고치기</div>
       <div class="shorts-comparison">
-        <h3>첫 화면의 질문을 바꿨습니다.</h3>
-        <p>첫 쇼츠에서는 채용 비용을 물었습니다. 두 번째 쇼츠에서는 채용공고에 X를 긋고, 직원을 뽑지 않고 마케팅하는 방법을 물었습니다.</p>
+        <h3>첫&nbsp;화면의 질문을 바꿨습니다.</h3>
+        <p>첫&nbsp;쇼츠에서는 채용 비용을 물었습니다. 두&nbsp;번째 쇼츠에서는 채용공고에 X를 긋고, 직원을 뽑지 않고 마케팅하는 방법을 물었습니다.</p>
         <div class="shorts-pair">
           <figure>
-            <figcaption><small>첫 번째 쇼츠</small><strong>직원 한 명 뽑는데 5,000만 원?</strong></figcaption>
+            <figcaption><small>첫 번째 쇼츠</small><strong>직원 한&nbsp;명 뽑는데 5,000만&nbsp;원?</strong></figcaption>
             <a href="assets/cover_ep1.jpg"><img src="assets/cover_ep1.jpg" alt="첫 번째 쇼츠 첫 화면 원본 보기" loading="lazy"></a>
             <dl><div><dt>계속 시청한 비율</dt><dd>29.6%</dd></div><div><dt>평균 시청 시간</dt><dd>18초</dd></div></dl>
           </figure>
           <figure>
-            <figcaption><small>두 번째 쇼츠</small><strong>직원 안 뽑고 마케팅 돌리는 법?</strong></figcaption>
+            <figcaption><small>두&nbsp;번째 쇼츠</small><strong>직원 안 뽑고 마케팅 돌리는 법?</strong></figcaption>
             <a href="assets/cover_ep2.jpg"><img src="assets/cover_ep2.jpg" alt="두 번째 쇼츠 첫 화면 원본 보기" loading="lazy"></a>
             <dl><div><dt>계속 시청한 비율</dt><dd>34.8%</dd></div><div><dt>평균 시청 시간</dt><dd>13초</dd></div></dl>
           </figure>
         </div>
-        <p class="shorts-result">첫 화면을 넘기지 않고 계속 본 비율은 <strong>5.2%p</strong> 올랐습니다. 평균 시청 시간은 5초 줄었습니다. 다음 영상에서는 첫 질문에서 본론으로 더 빨리 넘어가 보겠습니다.</p>
-        <details class="shorts-evidence"><summary>YouTube Studio 참여도 캡처 보기</summary>
+        <p class="shorts-result">첫&nbsp;화면을 넘기지 않고 계속 본 비율은 <strong>5.2%p</strong> 올랐습니다. 평균 시청 시간은 5초 줄었습니다. 다음 영상에서는 첫&nbsp;질문에서 본론으로 더 빨리 넘어가 보겠습니다.</p>
+        <details open class="shorts-evidence"><summary>YouTube Studio 참여도 캡처 보기</summary>
           <figure><figcaption>첫 번째 쇼츠 참여도</figcaption><a href="assets/stat_ep1_engage.png"><img src="assets/stat_ep1_engage.png" alt="첫 번째 쇼츠 YouTube Studio 참여도 원본 보기" loading="lazy"></a></figure>
-          <figure><figcaption>두 번째 쇼츠 참여도</figcaption><a href="assets/stat_ep2_engage.png"><img src="assets/stat_ep2_engage.png" alt="두 번째 쇼츠 YouTube Studio 참여도 원본 보기" loading="lazy"></a></figure>
+          <figure><figcaption>두&nbsp;번째 쇼츠 참여도</figcaption><a href="assets/stat_ep2_engage.png"><img src="assets/stat_ep2_engage.png" alt="두 번째 쇼츠 YouTube Studio 참여도 원본 보기" loading="lazy"></a></figure>
         </details>
       </div>
     </div>
@@ -423,11 +422,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="body reveal" style="margin-top:64px">
       <div class="side">문의</div>
       <div>
-        <p>문의가 오게 할 수 있겠냐고도 물으셨습니다. 대표님이 예로 들어 주신 방식처럼, 이미 사람을 뽑으려는 회사에 먼저 닿는 방법을 영상에 옮겼습니다.</p>
-        <p>영상의 끝을 "마케터 채용공고를 올려 두셨다면, 그 링크를 상담 폼에 보내 주세요"로 만들었습니다.</p>
+        <p>문의가 오게 할 수 있겠냐고도 물으셨습니다. 대표님께서 예로 들어 주신 방식처럼, 이미 사람을 뽑으려는 회사에 먼저 닿는 방법을 영상에 옮겼습니다.</p>
+        <p>영상의 끝을 "마케터 채용공고를 올려 두셨다면, 그&nbsp;링크를 상담 폼에 보내 주세요"로 만들었습니다.</p>
         <div class="btns" style="margin-top:18px">
-          <a class="btn-line" href="https://www.youtube.com/shorts/setNHjivGsI" target="_blank" rel="noopener">첫 쇼츠 보기 ↗</a>
-          <a class="btn-line" href="https://www.youtube.com/shorts/QUD0pgYkbh0" target="_blank" rel="noopener">두 번째 쇼츠 보기 ↗</a>
+          <a class="btn-line" href="https://www.youtube.com/shorts/setNHjivGsI" target="_blank" rel="noopener">첫&nbsp;쇼츠 보기 ↗</a>
+          <a class="btn-line" href="https://www.youtube.com/shorts/QUD0pgYkbh0" target="_blank" rel="noopener">두&nbsp;번째 쇼츠 보기 ↗</a>
         </div>
       </div>
     </div>
@@ -439,16 +438,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-index">04 / FIRST 2 WEEKS</div>
-      <h2>첫 2주, 숫자로 먼저 보여 드리겠습니다<span class="dot">.</span></h2>
+      <h2>첫 2주, 숫자로 먼저 보여&nbsp;드리겠습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">목표</div>
       <div>
-        <p>뽑았는데 기대와 다르면 어쩌나 하는 걱정이 드실 수 있습니다. 그래서 첫 2주 동안의 목표를 먼저 말씀드립니다. 지금 채널 숫자에서 출발한 목표입니다.</p>
+        <p>뽑았는데 기대와 다르면 어쩌나 하는 걱정이 드실 수&nbsp;있습니다. 그래서 첫 2주 동안의 목표를 먼저 말씀드립니다. 지금 채널 숫자에서 출발한 목표입니다.</p>
         <div class="goals">
-          <div class="goal"><h3>누적 조회수 1만 회</h3><div class="bar"><i data-w="17"></i></div><span>지금 약 1,700회</span></div>
+          <div class="goal"><h3>누적 조회수 1만&nbsp;회</h3><div class="bar"><i data-w="17"></i></div><span>지금 약 1,700회</span></div>
           <div class="goal"><h3>구독자 30명</h3><div class="bar"><i data-w="3.3"></i></div><span>지금 1명</span></div>
-          <div class="goal"><h3>첫 화면에서 넘기지 않고 보는 비율 50%</h3><div class="bar"><i data-w="69.6"></i></div><span>지금 34.8%</span></div>
+          <div class="goal"><h3>첫&nbsp;화면에서 넘기지 않고 보는 비율 50%</h3><div class="bar"><i data-w="69.6"></i></div><span>지금 34.8%</span></div>
           <div class="goal"><h3>대표님들이 남긴 마케팅 고민 댓글 20개</h3><div class="bar"><i data-w="0"></i></div><span>고정 댓글로 모으기</span></div>
         </div>
       </div>
@@ -456,8 +455,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="body reveal" style="margin-top:56px">
       <div class="side">이렇게 하겠습니다</div>
       <div class="spec" style="margin-top:0">
-        <div class="row"><b>만들기</b><div>제품 하나로 광고 두 편을 만들겠습니다. 쇼츠 6편에서는 경쟁사 광고에서 어떤 단서를 찾았는지, 같은 제품의 첫 문장을 왜 다르게 썼는지, 반응을 보고 무엇을 고쳤는지 차례로 보여드리겠습니다. 롱폼 1편에는 MCC에 제품을 맡긴 순간부터 제가 다음 광고를 고르기까지의 과정을 담겠습니다.</div></div>
-        <div class="row"><b>재기</b><div>상담 신청은 2주 안에 약속드리기보다, 어느 영상에서 들어오는지 잴 수 있게 영상마다 상담 링크를 나눠 걸어 두겠습니다. 영상 끝 상담 문구도 두 가지로 나눠 어느 쪽이 더 눌리는지 비교하겠습니다.</div></div>
+        <div class="row"><b>만들기</b><div>제품 하나로 광고 두&nbsp;편을 만들겠습니다. 쇼츠 6편에서는 경쟁사 광고에서 어떤 단서를 찾았는지, 같은 제품의 첫&nbsp;문장을 왜 다르게 썼는지, 반응을 보고 무엇을 고쳤는지 차례로 보여드리겠습니다. 롱폼 1편에는 MCC에 제품을 맡긴 순간부터 제가 다음 광고를 고르기까지의 과정을&nbsp;담겠습니다.</div></div>
+        <div class="row"><b>재기</b><div>상담 신청은 2주 안에 약속드리기보다, 어느 영상에서 들어오는지 잴&nbsp;수&nbsp;있게 영상마다 상담 링크를 나눠 걸어 두겠습니다. 영상 끝 상담 문구도 두&nbsp;가지로 나눠 어느 쪽이 더&nbsp;눌리는지 비교하겠습니다.</div></div>
         <div class="row"><b>보고하기</b><div>매주 한 일, 숫자, 잘 안 된 것까지 보고드리겠습니다. 2주 뒤 이 숫자를 보시고 판단해 주세요. 못 미친 숫자는 이유와 다음 계획까지 같이 가져오겠습니다.</div></div>
       </div>
     </div>
@@ -469,37 +468,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-index">05 / SECOND LIFE</div>
-      <h2>제 인생2막을, 인생2막에서 열고 싶습니다<span class="dot">.</span></h2>
+      <h2>제 인생2막을, 인생2막에서 열고&nbsp;싶습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">하이미디어에서</div>
       <div>
-        <p>해 보고 싶은 실험이 많았습니다. 그런데 권한이 없어서, 광고 예산이 없어서 시작하지 못한 것이 많았습니다. 정해진 체계가 없어 기획부터 실행까지 혼자 맨땅에 헤딩하며 일했습니다.</p>
+        <p>직접 기획해 보고 싶은 콘텐츠가 많았습니다. 그런데 권한이 없어서, 광고 예산이 없어서 시작하지 못한 것이 많았습니다. 정해진 체계가 없어 기획부터 실행까지 혼자 맨땅에 헤딩하며 일했습니다.</p>
         <p>그 덕에 혼자서도 일이 굴러가게 만드는 법은 익혔습니다. 당시 성과 측정은 메타 광고로 들어온 리드 수를 집계하는 데서 끝났습니다.</p>
       </div>
     </div>
     <div class="body reveal" style="margin-top:40px">
       <div class="side">이번 과제에서</div>
       <div>
-        <p>이번 과제는 시작부터 달랐습니다. "구독자 0명으로 조회수 1,000", "문의가 오게"처럼 목표가 분명했고, 마감도 정해 주셨습니다. 슬랙과 노션까지 열어 주셔서 회사가 어떻게 일하는지 보면서 움직일 수 있었습니다.</p>
+        <p>이번 과제는 시작부터 달랐습니다. 대표님 피드백을 읽고 제가 확인하고 싶은 게 분명해졌습니다. 처음 보는 사람이 영상을 멈춰 볼지, 보고 나면 상담을 받아 보고 싶을지 궁금했습니다. 슬랙과 노션까지 열어 주셔서 회사가 어떻게 일하는지 보면서 움직일 수 있었습니다.</p>
         <p>분명한 목표와 체계가 있는 곳에서 일한다는 게 이렇게 설레는 일인지, 이번에 처음 알았습니다. 그래서 바로 채널부터 열었습니다. 해 볼 수 있게 열어 주셔서, 바로 해 보았습니다.</p>
-        <p style="font-size:22px;font-weight:760;letter-spacing:-.04em;color:var(--ink);margin-top:26px">인생2막에서는 해 보고, 숫자로 확인하고, 끝까지 가 보고 싶습니다. 한 번 꽂히면 끝을 보는 성격입니다.</p>
+        <p style="font-size:22px;font-weight:760;letter-spacing:-.04em;color:var(--ink);margin-top:26px">인생2막에서는 해 보고, 숫자로 확인하고, 끝까지 가 보고 싶습니다. 한&nbsp;번 꽂히면 끝을 보는&nbsp;성격입니다.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="sec" id="pitch">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index">06 / FINAL PITCH</div>
+      <h2>마케터 뽑기 전에, 김유나부터&nbsp;써&nbsp;보세요<span class="dot">.</span></h2>
+    </div>
+    <div class="body reveal">
+      <div class="side">마지막으로</div>
+      <div>
+        <p>영상 끝에 “마케터 뽑기 전에, MCC부터 써 보세요”라고 썼습니다. 오늘은 그&nbsp;자리에 제 이름을 넣었습니다.</p>
+        <p>첫&nbsp;쇼츠가 조회수 1,000회를 넘겼을 때는 기뻤습니다. 그런데 대표님께서 물으신 “이걸로 문의가 올까요?”에는 아직 답을 못 드렸습니다. 영상을 보던 분이 어떤 말에 자기 회사의 문제를 떠올리고 상담을 신청하는지, 인생2막에서 직접 부딪히며 배우고 싶습니다.</p>
+        <p>이번 과제를 하면서 이 팀에서 일하고 싶다는 마음이 더 커졌습니다. 이&nbsp;기회를 놓치고 싶지 않습니다. 다음번에 대표님께서 같은 질문을 하시면, 제가 만든 콘텐츠로 들어온 첫 문의를 보여드리고 싶습니다.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 -->
+<!-- 07 -->
 <section class="sec" id="start">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-index">06 / START DATE</div>
+      <div class="sec-index">07 / START DATE</div>
       <h2>날짜만 정해 주시면 그날부터 출근하겠습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">출근길</div>
       <div>
-        <p>야탑역 근처에 살고 있어 정자역까지 환승 없이 갈 수 있습니다.</p>
+        <p>야탑역 근처에 살고 있어 정자역까지 환승 없이 갈&nbsp;수&nbsp;있습니다.</p>
         <figure class="metro">
           <figcaption><strong>수인분당선</strong><span>4정거장, 약 10분</span></figcaption>
           <ol class="track" aria-label="야탑역에서 정자역까지 이동 순서">
@@ -515,22 +533,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <img src="assets/yuna.jpg" alt="김유나 증명사진" loading="lazy">
           <div class="nm">김유나</div>
           <div class="rl">콘텐츠 마케터</div>
-          <div class="dt">출근일<b>대표님이 정하시는 날</b></div>
+          <div class="dt">출근일<b>대표님께서 정하시는 날</b></div>
         </div>
       </div>
-    </div>
-
-    <div class="closing reveal">
-      <p style="margin-top:90px">영상 끝에 "마케터 뽑기 전에, MCC부터 써 보세요"라고 썼습니다. 저도 같은 말로 마무리하겠습니다.</p>
-      <div class="final">마케터 뽑기 전에,<br>김유나부터 써 보세요<span class="dot">.</span></div>
-      <div class="sign">김유나 드림</div>
     </div>
 
     <div class="body reveal" style="margin-top:72px">
       <div class="side">덧붙임</div>
       <div>
         <figure class="thumb"><img src="assets/longform_thumb.jpg" alt="롱폼 썸네일: 연봉 4,500만 원 마케터 대신 AI 직원들을 채용했습니다" loading="lazy"></figure>
-        <p class="cap">지금 만들고 있는 롱폼 「연봉 4,500만 원 마케터가 할 일, AI 직원들에게 맡겨봤습니다」의 썸네일입니다. 채널 인증이 풀리는 대로 올려, 쇼츠와 도달이 어떻게 다른지, 어느 구간에서 시청자가 나가는지까지 확인하겠습니다.</p>
+        <p class="cap">지금 만들고 있는 롱폼 「연봉 4,500만&nbsp;원 마케터가 할 일, AI&nbsp;직원들에게 맡겨봤습니다」의 썸네일입니다. 채널 인증이 풀리는 대로 올려, 쇼츠와 도달이 어떻게 다른지, 어느 구간에서 시청자가 나가는지까지 확인하겠습니다.</p>
       </div>
     </div>
   </div>
