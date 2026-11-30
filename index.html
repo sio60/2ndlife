@@ -49,8 +49,6 @@ img{display:block;max-width:100%}
 .ticks button{width:18px;height:2px;border:0;background:#c9cdd8;cursor:pointer;padding:6px 0;background-clip:content-box}
 .ticks button.on{background-color:var(--blue);width:34px}
 .hero .now{right:calc(clamp(20px,4vw,48px) + 224px)}
-@media (max-width:1199px){
-
 
 /* SECTIONS */
 section.sec{padding:clamp(90px,12vh,140px) 0;border-top:1px solid var(--line)}
@@ -169,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .goal{grid-template-columns:1fr;gap:8px}
   .goal span{text-align:left}
   .proof{grid-template-columns:1fr 1fr;row-gap:6px}
-  .now,
+  .now{display:none}
   .hero .wrap{padding-top:36px;padding-bottom:calc(min(62vw,30vh) + 40px)}
 }
 @media (max-width:560px){
