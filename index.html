@@ -180,6 +180,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 br.mbr{display:none}
+
+/* 첫 화면 숫자 */
+.hero-proof{display:flex;justify-content:center;gap:clamp(28px,6vw,96px);margin-top:28px}
+.hero-proof div{text-align:center}
+.hero-proof b{display:block;font-size:clamp(30px,3.4vw,56px);font-weight:850;letter-spacing:-.05em;line-height:1.05;color:var(--blue);font-variant-numeric:tabular-nums}
+.hero-proof span{display:block;margin-top:8px;font-size:clamp(12px,1vw,15px);color:var(--text);line-height:1.45}
+/* 문의 162건 막대 */
+.inq{margin-top:22px;max-width:760px;border:1px solid var(--line);background:var(--paper);padding:24px 26px}
+.inq-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.inq-top b{font-size:clamp(34px,3.6vw,48px);font-weight:850;letter-spacing:-.05em;color:var(--ink);line-height:1}
+.inq-top span{font-size:13px;color:var(--muted)}
+.inq-bar{display:flex;height:14px;margin-top:18px;overflow:hidden;border-radius:7px;background:var(--line)}
+.inq-bar i{display:block;height:100%}
+.inq-bar .a{background:var(--blue);width:46.9%}
+.inq-bar .b{background:#e0a826;width:53.1%}
+.inq-legend{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:14px;color:var(--text)}
+.inq-legend em{font-style:normal;display:block;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.03em;margin-top:2px}
+.inq-legend .dot-a::before,.inq-legend .dot-b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.inq-legend .dot-a::before{background:var(--blue)} .inq-legend .dot-b::before{background:#e0a826}
+.inq-legend div:last-child{text-align:right}
+/* 문의 흐름 */
+.flow{list-style:none;margin:22px 0 0;padding:0;max-width:760px;counter-reset:f}
+.flow li{position:relative;border:1px solid var(--line);background:var(--paper);padding:16px 20px 16px 58px;margin-bottom:26px}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-22px;width:2px;height:18px;background:var(--line)}
+.flow li b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.flow li span{display:block;font-size:14px;color:var(--text);margin-top:2px}
+.flow li.goal{border-color:var(--blue)}
+@media(max-width:600px){.hero-proof{gap:28px}.inq{padding:20px 18px}.flow li{padding:14px 16px 14px 52px}}
 /* Opening sequence */
 .hero{overflow:visible;min-height:0;background:#fff}
 .hero .wrap{display:block;min-height:0;padding:clamp(26px,5vh,58px) clamp(22px,5vw,90px) 24px;pointer-events:auto}
@@ -253,6 +282,7 @@ br.mbr{display:none}
       <div class="hero-message">
         <p>대표님, 마케터 뽑기 전에 잠깐만요.</p>
         <h1>그 자리에 <span>김유나</span>를 제안드립니다.</h1>
+        <div class="hero-proof"><div><b>1,100회</b><span>구독자 0명 채널에서<br>첫 숏츠 조회수</span></div><div><b>162건</b><span>현 직장에서<br>9월 9일부터 받은 문의</span></div></div>
       </div>
     </div>
     <a class="hero-foot" href="#why">제안서 읽기</a>
@@ -277,11 +307,54 @@ br.mbr{display:none}
 </section>
 
 <!-- 02 -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index">02 / PROOF</div>
+      <h2>이미 해 본 일부터<br>보여 드리겠습니다<span class="dot">.</span></h2>
+    </div>
+    <div class="body reveal">
+      <div class="side">문의 162건</div>
+      <div>
+        <p>지금 다니는 하이미디어에서 혼자 운영하는 광고와 문의폼으로, 9월 9일부터 지금까지 문의 162건을 받았습니다.</p>
+        <div class="inq" role="img" aria-label="문의 162건 중 메타 광고 양식 76건, 문의폼 86건">
+          <div class="inq-top"><b>162건</b><span>2026.09.09 ~ 현재, 하이미디어</span></div>
+          <div class="inq-bar"><i class="a"></i><i class="b"></i></div>
+          <div class="inq-legend"><div><span class="dot-a">메타 광고 양식</span><em>76건</em></div><div><span class="dot-b">문의폼</span><em>86건</em></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="body reveal" style="margin-top:56px">
+      <div class="side">끝까지 파고들기</div>
+      <div>
+        <p>저는 개발을 배웠습니다. 그래서 AI에게 일을 맡길 때 어떤 순서로 나눠야 하는지 감이 있습니다.</p>
+        <p>개발을 배운 지 두 달 만에 데이터 해커톤에서 3등을 했고, 그 뒤로도 계속 나가서 석 달 뒤에는 해커톤 대상을 받았습니다.</p>
+        <div class="timeline">
+          <div class="pt"><b>개발 공부 시작</b>2025</div><div class="ln"></div>
+          <div class="pt"><b>2개월 차, 수상</b>2025.08 DIVE 3등</div><div class="ln"></div>
+          <div class="pt"><b>석 달 뒤, 대상</b>2025.11 PROGATE</div>
+        </div>
+        <div class="awards">
+          <div class="award">
+            <img src="assets/award_dive.jpg" alt="DIVE 2025 글로벌 데이터 해커톤 수상 사진" loading="lazy" style="object-position:center 45%">
+            <div class="info"><span class="badge p">발제상 3등</span><h4>DIVE 2025 글로벌 데이터 해커톤</h4><small>마음잇개, 정서 지원과 봉사 매칭 서비스<br><time datetime="2025-08-24">2025.08.24</time> 동남지방통계청 발제 3등 <span class="citation-name">(동남지방통계청장 상장)</span></small></div>
+          </div>
+          <div class="award">
+            <img src="assets/award_progate.jpg" alt="PROGATE HACKATHON SEOUL 대상 수상 사진" loading="lazy" style="object-position:center 40%">
+            <div class="info"><span class="badge">대상</span><h4>KAIST IP-CEO PROGATE</h4><small>K-Grandma recipe, 외국인 대상 한식 식재료 인식과 레시피 제공 서비스<br><time datetime="2025-11">2025.11</time> PROGATE HACKATHON SEOUL <span class="citation-name">1st Prize</span></small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
 <section class="sec" id="how">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-index">02 / HOW I WORK</div>
-      <h2>AI만 있으면 누구나 하지&nbsp;않을까 싶으실&nbsp;수&nbsp;있습니다<span class="dot">.</span></h2>
+      <div class="sec-index">03 / HOW I WORK</div>
+      <h2>만드는 건 AI와 함께,<br>판단은 제가 했습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">AI와 사람</div>
@@ -293,6 +366,7 @@ br.mbr{display:none}
           <div class="row"><b>제가 한 일</b><div>무엇을 어떤 순서로 시킬지 정하기, 마음에 들지 않으면 버리고 다시 시키기, 사실과 맞는지 확인하기, 지표를 보고 다음 영상 고치기</div></div>
           <div class="row"><b>바로잡은 것</b><div>초안에는 ‘AI&nbsp;직원 4명’이라고 적혀 있었습니다. MCC 사이트에서 AI&nbsp;서비스 3개와 전문가 1명이 함께한다는 점을 확인하고 대본과 썸네일을&nbsp;고쳤습니다.</div></div>
         </div>
+        <p style="margin-top:22px">이번 과제도 MCC가 고객에게 권하는 방식처럼, 정하는 건 제가 하고 반복되는 일은 AI에게 맡겨서 했습니다.</p>
       </div>
     </div>
 
@@ -314,7 +388,7 @@ br.mbr{display:none}
           <div class="step">
             <div class="n">STEP 03</div>
             <h3>수정</h3>
-            <p>숏츠 이야기는 세 번, 두&nbsp;번째 숏츠 대본은 8번째 버전까지, 롱폼 대본은 7번째 버전까지 고쳤습니다. 롱폼 썸네일은 시안 11개를 거쳐 정했습니다.</p>
+            <p>고칠 때마다 이유를 남겼습니다. 숏츠는 첫 화면이 약하다는 숫자를 보고 다시 만들었고, "AI 직원 4명"처럼 사실과 다른 표현은 버렸습니다. 롱폼 썸네일은 시안 11개를 나란히 놓고 골랐습니다.</p>
           </div>
           <div class="step">
             <div class="n">STEP 04</div>
@@ -336,29 +410,6 @@ br.mbr{display:none}
       </div>
     </div>
 
-    <div class="body reveal" style="margin-top:64px">
-      <div class="side">끝까지 파고들기</div>
-      <div>
-        <p>저는 개발을 배웠습니다. 그래서 AI에게 일을 맡길 때 어떤 순서로 나눠야 하는지 감이 있습니다.</p>
-        <p>개발을 배운 지 두 달 만에 데이터 해커톤에서 3등을 했고, 그 뒤로도 계속 나가서 석 달 뒤에는 해커톤 대상을 받았습니다.</p>
-        <div class="timeline">
-          <div class="pt"><b>개발 공부 시작</b>2025</div><div class="ln"></div>
-          <div class="pt"><b>2개월 차, 수상</b>2025.08 DIVE 3등</div><div class="ln"></div>
-          <div class="pt"><b>석 달 뒤, 대상</b>2025.11 PROGATE</div>
-        </div>
-        <div class="awards">
-          <div class="award">
-            <img src="assets/award_dive.jpg" alt="DIVE 2025 글로벌 데이터 해커톤 수상 사진" loading="lazy" style="object-position:center 45%">
-            <div class="info"><span class="badge p">발제상 3등</span><h4>DIVE 2025 글로벌 데이터 해커톤</h4><small>마음잇개, 정서 지원과 봉사 매칭 서비스<br><time datetime="2025-08-24">2025.08.24</time> 동남지방통계청 발제 3등 <span class="citation-name">(동남지방통계청장 상장)</span></small></div>
-          </div>
-          <div class="award">
-            <img src="assets/award_progate.jpg" alt="PROGATE HACKATHON SEOUL 대상 수상 사진" loading="lazy" style="object-position:center 40%">
-            <div class="info"><span class="badge">대상</span><h4>KAIST IP-CEO PROGATE</h4><small>K-Grandma recipe, 외국인 대상 한식 식재료 인식과 레시피 제공 서비스<br><time datetime="2025-11">2025.11</time> PROGATE HACKATHON SEOUL <span class="citation-name">1st Prize</span></small></div>
-          </div>
-        </div>
-        <p style="margin-top:28px">이번 과제도 MCC가 고객에게 권하는 방식처럼, 정하는 건 제가 하고 반복되는 일은 AI에게 맡겨서 했습니다.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -366,7 +417,7 @@ br.mbr{display:none}
 <section class="sec" id="numbers">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-index">03 / NUMBERS</div>
+      <div class="sec-index">04 / NUMBERS</div>
       <h2>말씀하신 두&nbsp;가지를 직접 확인해 보았습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
@@ -418,8 +469,14 @@ br.mbr{display:none}
     <div class="body reveal" style="margin-top:64px">
       <div class="side">문의</div>
       <div>
-        <p>문의가 오게 할 수 있겠냐고도 물으셨습니다. 대표님께서 예로 들어 주신 방식처럼, 이미 사람을 뽑으려는 회사에 먼저 닿는 방법을 영상에 옮겼습니다.</p>
-        <p>영상의 끝을 "마케터 채용공고를 올려 두셨다면, 그&nbsp;링크를 상담 폼에 보내 주세요"로 만들었습니다.</p>
+        <p>문의가 오게 할 수 있겠냐고도 물으셨습니다. 대표님께서 예로 들어 주신 방식처럼, 이미 사람을 뽑으려는 회사에 먼저 닿도록 영상의 흐름을 짰습니다.</p>
+        <ol class="flow" aria-label="영상에서 문의가 생기는 흐름">
+          <li><b>마케터 채용을 고민하는 대표님</b><span>채용공고를 올렸거나 올리려는 회사</span></li>
+          <li><b>숏폼</b><span>"직원 한 명 뽑는데 5,000만 원?"처럼 채용 비용과 방법을 묻는 첫 질문</span></li>
+          <li><b>롱폼</b><span>공고 속 마케터의 일을 MCC가 실제로 해 보는 과정 (채널 인증 후 공개)</span></li>
+          <li><b>채용공고 링크 보내기</b><span>영상 끝 "그 링크를 상담 폼에 보내 주세요". 공고 링크만 붙이면 되는 가벼운 신청</span></li>
+          <li class="goal"><b>공고 기준 AI 도입 상담</b><span>그 공고의 업무를 MCC로 어떻게 나눌 수 있는지 보여 드리는 상담</span></li>
+        </ol>
         <div class="btns" style="margin-top:18px">
           <a class="btn-line" href="https://www.youtube.com/shorts/setNHjivGsI" target="_blank" rel="noopener">첫&nbsp;숏츠 보기 ↗</a>
           <a class="btn-line" href="https://www.youtube.com/shorts/QUD0pgYkbh0" target="_blank" rel="noopener">두&nbsp;번째 숏츠 보기 ↗</a>
@@ -433,7 +490,7 @@ br.mbr{display:none}
 <section class="sec" id="plan">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-index">04 / FIRST 2 WEEKS</div>
+      <div class="sec-index">05 / FIRST 2 WEEKS</div>
       <h2>첫 2주, 숫자로 먼저 보여&nbsp;드리겠습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
@@ -463,14 +520,14 @@ br.mbr{display:none}
 <section class="sec" id="story">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-index">05 / SECOND LIFE</div>
+      <div class="sec-index">06 / SECOND LIFE</div>
       <h2>제 인생2막을, 인생2막에서 열고&nbsp;싶습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">하이미디어에서</div>
       <div>
         <p>직접 기획해 보고 싶은 콘텐츠가 많았습니다. 그런데 권한이 없어서, 광고 예산이 없어서 시작하지 못한 것이 많았습니다.<br>정해진 체계가 없어 기획부터 실행까지 혼자 맨땅에 헤딩하며 일했습니다.</p>
-        <p>그 덕에 혼자서도 일이 굴러가게 만드는 법은 익혔습니다. 당시 성과는 들어온 문의 수로 확인했습니다. 메타 광고 양식으로 76건, 문의폼으로 86건, 전체 162건이었습니다.</p>
+        <p>그 덕에 혼자서도 일이 굴러가게 만드는 법은 익혔습니다. 그렇게 혼자 운영한 광고로 9월 9일부터 지금까지 문의 162건을 받았습니다.</p>
       </div>
     </div>
     <div class="body reveal" style="margin-top:40px">
@@ -489,14 +546,14 @@ br.mbr{display:none}
 <section class="sec" id="pitch">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-index">06 / FINAL PITCH</div>
+      <div class="sec-index">07 / FINAL PITCH</div>
       <h2>마케터 뽑기 전에, 김유나부터&nbsp;써&nbsp;보세요<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
       <div class="side">마지막으로</div>
       <div>
         <p>첫&nbsp;숏츠가 조회수 1,000회를 넘겼을 때는 기뻤습니다. 그런데 대표님께서 물으신 “이걸로 문의가 올까요?”에는 아직 답을 못 드렸습니다. 고객과 직접 일하는 FDE처럼, 먼저 담당자에게 어떤 일에 시간이 가장 많이 드는지 묻겠습니다. 그 업무 하나를 골라 MCC로 해결하는 과정을 영상에 담고, 같은 고민을 가진 대표님들의 상담 문의로 이어지는지 확인하겠습니다.</p>
-        <p>이번 과제를 하면서 이 팀에서 일하고 싶다는 마음이 더 커졌습니다. 이&nbsp;기회를 놓치고 싶지 않습니다. 다음번에 대표님께서 같은 질문을 하시면, 제가 만든 콘텐츠로 들어온 첫 문의를 보여드리고 싶습니다.</p>
+        <p>이번 과제를 하면서 이 팀에서 일하고 싶다는 마음이 더 커졌습니다. 다음번에 대표님께서 같은 질문을 하시면, 제가 만든 콘텐츠로 들어온 첫 문의를 보여드리고 싶습니다.</p>
       </div>
     </div>
   </div>
@@ -506,7 +563,7 @@ br.mbr{display:none}
 <section class="sec" id="start">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-index">07 / START DATE</div>
+      <div class="sec-index">08 / START DATE</div>
       <h2>날짜만 정해 주시면 그날부터 출근하겠습니다<span class="dot">.</span></h2>
     </div>
     <div class="body reveal">
