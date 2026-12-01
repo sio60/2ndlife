@@ -209,6 +209,77 @@ br.mbr{display:none}
 .flow li span{display:block;font-size:14px;color:var(--text);margin-top:2px}
 .flow li.is-goal{border-color:var(--blue)}
 @media(max-width:600px){.hero-proof{gap:28px}.inq{padding:20px 18px}.flow li{padding:14px 16px 14px 52px}}
+
+/* 06: 사진이 스크롤에 따라 화면 전체로 커지고 그 위 문구가 바뀜 */
+.grow{position:relative;height:300vh;margin-top:clamp(56px,8vh,96px);--g:0;--a1:0;--a2:0}
+.grow-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.grow-card{position:absolute;inset:calc((1 - var(--g)) * 13vh) calc((1 - var(--g)) * max(clamp(20px,4vw,48px), (100vw - 1084px) / 2));border-radius:calc((1 - var(--g)) * 18px);overflow:hidden;background:#111}
+.grow-card img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(calc(1.08 - var(--g) * .08))}
+.grow-card::after{content:"";position:absolute;inset:0;background:#06080c;opacity:calc(.16 + var(--g) * .52)}
+.grow-t{position:absolute;inset:0;max-width:none;display:flex;align-items:center;justify-content:center;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.55);padding:0 clamp(24px,7vw,120px);text-align:center;color:#fff;font-size:clamp(26px,4.2vw,62px);font-weight:780;letter-spacing:-.05em;line-height:1.32;text-wrap:balance;pointer-events:none}
+.grow-t.t1{opacity:var(--a1);transform:translateY(calc((1 - var(--a1)) * 22px))}
+.grow-t.t2{opacity:var(--a2);transform:translateY(calc((1 - var(--a2)) * 22px))}
+.grow-t span{display:block;max-width:1100px}
+.grow-t em{font-style:normal;color:#fff;background:var(--blue);padding:.02em .2em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.grow-cap{position:absolute;left:0;right:0;max-width:none;bottom:clamp(18px,4vh,36px);margin:0;text-align:center;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.72);opacity:var(--g)}
+@media(max-width:600px){.grow{height:260vh}.grow-card{inset:calc((1 - var(--g)) * 24vh) calc((1 - var(--g)) * 20px)}}
+@media (prefers-reduced-motion:reduce){.grow{height:auto;--g:1;--a1:0;--a2:1}.grow-pin{position:relative;height:72vh}}
+
+/* ── 포인트 움직임 (12/1): 가만히 있는 부분에 과하지 않게. 색은 제안서의 파랑 하나 ── */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--blue);transform:scaleX(var(--sp,0));transform-origin:0 50%;z-index:60;pointer-events:none}
+.spot{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(49,85,198,.075),transparent 62%)}
+.spot.on{opacity:1}
+/* 섹션 제목: 흐림에서 선명하게, 마침표는 뒤늦게 */
+.sec-head h2{filter:blur(9px);transition:filter 1s ease .05s}
+.sec-head.in h2{filter:none}
+.sec-head h2 .dot{opacity:0;transition:opacity .45s ease .85s}
+.sec-head.in h2 .dot{opacity:1}
+/* 강조 문구: 파란 형광펜이 왼쪽에서 그어짐 */
+.mk,.shorts-result strong{background:linear-gradient(transparent 60%,rgba(49,85,198,.2) 60%) no-repeat 0 0/0% 100%;transition:background-size .9s ease .5s}
+.reveal.in .mk,.reveal.in .shorts-result strong{background-size:100% 100%}
+/* 02 문의 162건: 막대가 차례로 차오름 */
+.inq-top b small{font-size:1em;font-weight:inherit}
+.inq-bar i{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.8,.2,1) .25s}
+.inq-bar .b{transition-delay:.85s}
+.inq-legend div{opacity:0;transition:opacity .6s ease 1s}
+.inq-legend div:last-child{transition-delay:1.5s}
+.reveal.in .inq-bar i{transform:none}
+.reveal.in .inq-legend div{opacity:1}
+/* 02 타임라인: 점과 선이 순서대로 */
+.timeline .pt{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.timeline .ln{background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s ease}
+.timeline > :nth-child(1){transition-delay:.3s}.timeline > :nth-child(2){transition-delay:.6s}.timeline > :nth-child(3){transition-delay:.9s}.timeline > :nth-child(4){transition-delay:1.2s}.timeline > :nth-child(5){transition-delay:1.5s}
+.reveal.in .timeline .pt,.reveal.in .timeline .ln{opacity:1;transform:none}
+/* 수상 카드, 썸네일 시안: 올리면 살짝 떠오름 */
+.award{overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.award img{transition:transform .6s ease}
+.strip-grid figure{transition:transform .3s ease}
+.step h3{transition:color .25s ease}
+@media (hover:hover){
+  .award:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,30,70,.12)}
+  .award:hover img{transform:scale(1.04)}
+  .strip-grid figure:hover{transform:translateY(-5px)}
+  .step:hover h3{color:var(--blue)}
+}
+/* 03 단계 카드: 하나씩 */
+.steps .step{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease,color .25s}
+.steps .step:nth-child(1){transition-delay:.15s}.steps .step:nth-child(2){transition-delay:.3s}.steps .step:nth-child(3){transition-delay:.45s}.steps .step:nth-child(4){transition-delay:.6s}
+.reveal.in .steps .step{opacity:1;transform:none}
+/* 04 문의 흐름: 한 단계씩 내려오며 이어짐 */
+.flow li{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s ease}
+.flow li:not(:last-child)::after{background:var(--blue);transform:scaleY(0);transform-origin:50% 0;transition:transform .3s ease}
+.flow li:nth-child(1){transition-delay:.15s}.flow li:nth-child(2){transition-delay:.45s}.flow li:nth-child(3){transition-delay:.75s}.flow li:nth-child(4){transition-delay:1.05s}.flow li:nth-child(5){transition-delay:1.35s}
+.flow li:nth-child(1)::after{transition-delay:.4s}.flow li:nth-child(2)::after{transition-delay:.7s}.flow li:nth-child(3)::after{transition-delay:1s}.flow li:nth-child(4)::after{transition-delay:1.3s}
+.reveal.in .flow li,.reveal.in .flow li::after{opacity:1;transform:none}
+/* 08 출근길: 숫자만 올라감 (열차가 지나가는 움직임은 뺌) */
+.metro figcaption b{font-weight:700;color:var(--ink)}
+.metro figcaption b small{font-size:1em}
+@media (prefers-reduced-motion:reduce){
+  .sec-head h2{filter:none}.sec-head h2 .dot{opacity:1}
+  .inq-bar i,.inq-legend div,.timeline .pt,.timeline .ln,.steps .step,.flow li,.flow li:not(:last-child)::after{opacity:1;transform:none;transition:none}
+  .mk,.shorts-result strong{background-size:100% 100%;transition:none}
+  .spot{display:none}
+}
 /* Opening sequence */
 .hero{overflow:visible;min-height:0;background:#fff}
 .hero .wrap{display:block;min-height:0;padding:clamp(26px,5vh,58px) clamp(22px,5vw,90px) 24px;pointer-events:auto}
@@ -267,6 +338,7 @@ br.mbr{display:none}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div>
 
 
 <section class="hero" id="top">
@@ -316,7 +388,7 @@ br.mbr{display:none}
       <div>
         <p>지금 다니는 하이미디어에서 혼자 운영하는 광고와 문의폼으로, 9월 9일부터 지금까지 문의 162건을 받았습니다.</p>
         <div class="inq" role="img" aria-label="문의 162건 중 메타 광고 양식 76건, 문의폼 86건">
-          <div class="inq-top"><b>162건</b><span>2026.09.09 ~ 현재, 하이미디어</span></div>
+          <div class="inq-top"><b data-count="162">0<small>건</small></b><span>2026.09.09 ~ 현재, 하이미디어</span></div>
           <div class="inq-bar"><i class="a"></i><i class="b"></i></div>
           <div class="inq-legend"><div><span class="dot-a">메타 광고 양식</span><em>76건</em></div><div><span class="dot-b">문의폼</span><em>86건</em></div></div>
         </div>
@@ -536,10 +608,18 @@ br.mbr{display:none}
       <div>
         <p>이번 과제에서는 대표님 피드백을 읽고 확인하고 싶은 것이 생겼습니다. 처음 보는 사람이 영상을 멈춰 볼지, 보고 나서 상담을 받아 보고 싶어질지였습니다. 슬랙과 노션까지 열어 주셔서 회사가 일하는 방식을 보면서 만들 수 있었습니다.</p>
         <p>목표와 체계가 분명한 곳에서 일하는 게 이렇게 설레는 일인 줄 이번에 처음 알았습니다. 그래서 과제를 받고 바로 채널부터 열었습니다.</p>
-        <p style="font-size:22px;font-weight:760;letter-spacing:-.04em;color:var(--ink);margin-top:26px">한 번 꽂히면 끝을 보는 성격이라,<br class="mbr"> 인생2막에서는 직접 해&nbsp;보고<br class="mbr"> 숫자로 확인하는&nbsp;일을<br class="mbr"> 끝까지 밀고&nbsp;가&nbsp;보고&nbsp;싶습니다.</p>
       </div>
     </div>
 
+  </div>
+
+  <div class="grow" id="grow" aria-label="수상 사진과 마지막 다짐">
+    <div class="grow-pin">
+      <div class="grow-card"><img src="assets/award_dive.jpg" alt="DIVE 2025 글로벌 데이터 해커톤 시상식 무대. 3등 수상 팻말을 들고 서 있는 팀" loading="lazy"></div>
+      <p class="grow-t t1"><span>개발을 배운 지 <em>두&nbsp;달</em> 만에 3등,<br>석&nbsp;달 뒤에는 <em>대상</em>을 받았습니다.</span></p>
+      <p class="grow-t t2"><span>한 번 꽂히면 끝을 보는 성격이라,<br>인생2막에서도 직접 해&nbsp;보고<br>숫자로 확인하는&nbsp;일을 <em>끝까지 밀고&nbsp;가&nbsp;보고&nbsp;싶습니다.</em></span></p>
+      <p class="grow-cap">DIVE 2025 글로벌 데이터 해커톤, 2025.08</p>
+    </div>
   </div>
 </section>
 
@@ -572,7 +652,7 @@ br.mbr{display:none}
       <div>
         <p>야탑역 근처에 살고 있어 정자역까지 환승 없이 갈&nbsp;수&nbsp;있습니다.</p>
         <figure class="metro">
-          <figcaption><strong>수인분당선</strong><span>4정거장, 약 10분</span></figcaption>
+          <figcaption><strong>수인분당선</strong><span>4정거장, 약 <b data-count="10">0<small>분</small></b></span></figcaption>
           <ol class="track" aria-label="야탑역에서 정자역까지 이동 순서">
             <li><strong>야탑역</strong><small>출발</small></li>
             <li>이매역</li>
@@ -581,7 +661,7 @@ br.mbr{display:none}
             <li><strong>정자역</strong><small>도착</small></li>
           </ol>
         </figure>
-        <p class="standby">날짜만 정해 주시면 그날부터 출근하겠습니다.</p>
+        <p class="standby"><span class="mk">날짜만 정해 주시면 그날부터 출근하겠습니다.</span></p>
       </div>
     </div>
 
@@ -709,6 +789,31 @@ br.mbr{display:none}
     });
   }),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+/* 06 사진 확대 구간: 스크롤 진행도에 맞춰 카드가 화면 전체로 커지고 문구가 바뀜 */
+(()=>{
+  const el=document.getElementById('grow'); if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))); let on=false, raf=0;
+  const upd=()=>{raf=0; const r=el.getBoundingClientRect(), vh=innerHeight, p=cl(-r.top,0,r.height-vh);
+    const g=cl(p,.04,.42), e=g*g*(3-2*g);
+    el.style.setProperty('--g',e.toFixed(4));
+    el.style.setProperty('--a1',(cl(p,.3,.42)*(1-cl(p,.58,.66))).toFixed(3));
+    el.style.setProperty('--a2',cl(p,.7,.82).toFixed(3));};
+  const req=()=>{if(on&&!raf) raf=requestAnimationFrame(upd)};
+  new IntersectionObserver(([e])=>{on=e.isIntersecting; req();},{rootMargin:'20% 0px'}).observe(el);
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); upd();
+})();
+
+/* 위쪽 진행 막대 + 마우스를 따라오는 옅은 파란 조명 (조명은 마우스가 있는 기기에서만) */
+(()=>{
+  const pr=document.querySelector('.prog'), sp=document.querySelector('.spot'); let raf=0;
+  const up=()=>{raf=0; const h=document.documentElement; pr.style.setProperty('--sp',(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)).toFixed(4));};
+  addEventListener('scroll',()=>{if(!raf) raf=requestAnimationFrame(up)},{passive:true}); addEventListener('resize',up); up();
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    addEventListener('pointermove',e=>{sp.style.setProperty('--mx',e.clientX+'px'); sp.style.setProperty('--my',e.clientY+'px'); sp.classList.add('on');},{passive:true});
+    document.documentElement.addEventListener('pointerleave',()=>sp.classList.remove('on'));
+  }
 })();
 </script>
 </body>
